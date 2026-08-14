@@ -1,0 +1,124 @@
+  index
+
+<?php
+
+require_once 'Operacao.php';
+
+
+$calculadora = new Operacao();
+
+
+$calculadora->setValor1(10);
+$calculadora->setValor2(2);
+
+
+
+echo "Valor 1: " . $calculadora->getValor1() . "<br>";
+echo "Valor 2: " . $calculadora->getValor2() . "<br><br>";
+
+echo "Soma: " . $calculadora->somar() . "<br>";
+echo "Subtração: " . $calculadora->subtrair() . "<br>";
+echo "Multiplicação: " . $calculadora->multiplicar() . "<br>";
+echo "Divisão: " . $calculadora->dividir() . "<br>";
+echo "Exponenciação: " . $calculadora->exponenciar() . "<br>";
+
+?>
+
+  operacao.php 
+  <?php
+
+
+class Operacao {
+
+    
+    private $valor1;
+    private $valor2;
+
+
+    
+
+    public function getValor1() {
+        return $this->valor1;
+    }
+
+    public function setValor1($valor1) {
+        $this->valor1 = $valor1;
+    }
+
+    public function getValor2() {
+        return $this->valor2;
+    }
+
+    public function setValor2($valor2) {
+        $this->valor2 = $valor2;
+    }
+
+
+    
+    public function somar() {
+        $resultado = $this->valor1 + $this->valor2;
+        return $resultado;
+    }
+
+
+    
+    public function subtrair() {
+        $resultado = $this->valor1 - $this->valor2;
+        return $resultado;
+    }
+
+
+    
+    public function multiplicar() {
+        $resultado = $this->valor1 * $this->valor2;
+        return $resultado;
+    }
+
+
+    
+    public function dividir() {
+        $resultado = $this->valor1 / $this->valor2;
+        return $resultado;
+    }
+
+
+    
+    public function exponenciar() {
+        $resultado = $this->valor1 ** $this->valor2;
+        return $resultado;
+    }
+}
+?>
+
+texte.php 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+</head>
+<body>
+    <h1>Calculadora</h1>
+
+    <form method="post">
+
+        <label>Primeiro valor:</label>
+        <input type="number" name="valor1">
+
+        <br><br>
+
+        <label>Segundo valor:</label>
+        <input type="number" name="valor2">
+
+        <br><br>
+
+        <button name="operacao" value="somar">Somar</button>
+        <button name="operacao" value="subtrair">Subtrair</button>
+        <button name="operacao" value="multiplicar">Multiplicar</button>
+        <button name="operacao" value="dividir">Dividir</button>
+        <button name="operacao" value="exponenciar">Exponenciar</button>
+
+</body>
+</html>
